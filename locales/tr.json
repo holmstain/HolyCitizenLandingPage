@@ -84,7 +84,7 @@
   "faq-q2": "Kick hesabı zorunlu mu?",
   "faq-a2": "Yalnızca Kick sohbet botunu kullanacaksanız. Discord botu için Kick hesabı gerekmez.",
   "faq-q3": "Dil desteği nasıl çalışır?",
-  "faq-a3": "Bu site Türkçe ve İngilizce sunulur. Discord botu kullanıcı diline göre yanıt verir; Kick yönetim paneli Türkçedir.",
+  "faq-a3": "Bu siteyi dil menüsündeki seçeneklerle kullanabilirsiniz. Discord botu kullanıcı diline göre yanıt verir; Kick yönetim paneli Türkçedir.",
   "faq-q4": "Kick botunu kullanmak için neler gerekir?",
   "faq-a4": "Kick hesabınızı bağlamanız ve botun çalışacağı bir sunucu hazırlamanız gerekir.",
   "footer-tagline": "Yayıncılar ve moderatörler için Discord ve Kick topluluk yönetimi.",
@@ -121,5 +121,6 @@
   "footer-products-heading": "Çözümler",
   "footer-explore-heading": "Keşfedin",
   "footer-start-link": "Nasıl başlanır?",
-  "footer-bottom-note": "Topluluğunuzun yanında."
+  "footer-bottom-note": "Topluluğunuzun yanında.",
+  "locale-error": "Dil dosyası yüklenemedi. Lütfen yeniden deneyin."
 }

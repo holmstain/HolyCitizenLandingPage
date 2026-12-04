@@ -84,7 +84,7 @@
   "faq-q2": "È necessario un account Kick?",
   "faq-a2": "Solo se vuoi utilizzare il bot di chat Kick. Il bot Discord non richiede un account Kick.",
   "faq-q3": "Come funziona il supporto linguistico?",
-  "faq-a3": "Questo sito è disponibile in turco e in inglese. Il bot di Discord risponde in base alla lingua dell'utente; il pannello amministrativo di Kick è in turco.",
+  "faq-a3": "Scegli una lingua dal menu del sito. Il bot di Discord risponde in base alla lingua dell'utente; il pannello di gestione di Kick è in turco.",
   "faq-q4": "Che cosa ho bisogno per utilizzare il bot Kick?",
   "faq-a4": "Devi connettere il tuo account Kick e preparare un server per eseguire il bot.",
   "footer-tagline": "Gestione della comunità di Discord e Kick per streamer e moderatori.",
@@ -121,5 +121,6 @@
   "footer-products-heading": "Soluzioni",
   "footer-explore-heading": "Esplora",
   "footer-start-link": "Inizia subito",
-  "footer-bottom-note": "Qui per la tua comunità."
+  "footer-bottom-note": "Qui per la tua comunità.",
+  "locale-error": "Impossibile caricare il file della lingua. Riprova."
 }

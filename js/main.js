@@ -5,6 +5,7 @@
   const htmlEl = document.documentElement;
   const langSelect = document.getElementById('lang-select');
   const themeToggle = document.getElementById('theme-toggle');
+  const themeIcon = themeToggle?.querySelector('.theme-icon');
   const navToggle = document.getElementById('nav-toggle');
   const mainNav = document.getElementById('main-nav');
   const navList = document.getElementById('nav-list');
@@ -13,9 +14,8 @@
   const LANG_KEY = 'holy-citizen-language';
   const THEME_KEY = 'holy-citizen-theme';
   const OG_LOCALES = {
-    tr: 'tr_TR', en: 'en_US', de: 'de_DE', fr: 'fr_FR', hr: 'hr_HR',
-    it: 'it_IT', ja: 'ja_JP', ko: 'ko_KR', pl: 'pl_PL', 'pt-BR': 'pt_BR',
-    ro: 'ro_RO', ru: 'ru_RU', sl: 'sl_SI'
+    tr: 'tr_TR', en: 'en_US', es: 'es_ES', de: 'de_DE', fr: 'fr_FR',
+    it: 'it_IT', ja: 'ja_JP', 'zh-Hant': 'zh_TW'
   };
   const supportedLocales = new Set(Object.keys(OG_LOCALES));
 
@@ -62,9 +62,8 @@
       localeNotice.setAttribute('role', 'status');
       langSelect.insertAdjacentElement('afterend', localeNotice);
     }
-    localeNotice.textContent = currentLang === 'en'
-      ? 'Language files are unavailable. Please try again.'
-      : 'Dil dosyaları yüklenemedi. Lütfen yeniden deneyin.';
+    const dict = translations.get(currentLang) || translations.get('tr') || {};
+    localeNotice.textContent = dict['locale-error'] || 'Dil dosyaları yüklenemedi. Lütfen yeniden deneyin.';
   }
 
   function updatePageMetadata(dict, lang) {
@@ -123,10 +122,7 @@
     htmlEl.lang = lang;
     htmlEl.dir = 'ltr';
     if (langSelect) langSelect.value = lang;
-    
-    // DÜZELTME: "turkish" string yerine turkish objesi spread edildi
     const dict = { ...turkish, ...selected };
-    
     updatePageMetadata(dict, lang);
     document.querySelectorAll('[data-lang-key]').forEach((element) => {
       const value = dict[element.dataset.langKey];
@@ -147,6 +143,7 @@
     if (dark) htmlEl.dataset.theme = 'dark';
     else htmlEl.removeAttribute('data-theme');
     if (themeToggle) themeToggle.setAttribute('aria-pressed', String(dark));
+    if (themeIcon) themeIcon.textContent = dark ? '☀️' : '🌙';
     updateControlNames();
   }
 

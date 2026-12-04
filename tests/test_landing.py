@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "index.html").read_text(encoding="utf-8")
+SUPPORTED_LANGUAGES = ("tr", "en", "es", "de", "fr", "it", "ja", "zh-Hant")
 
 
 class Elements(HTMLParser):
@@ -35,15 +36,21 @@ class LandingTests(unittest.TestCase):
     def test_locales_cover_visible_copy_and_match(self):
         locales = {
             lang: json.loads((ROOT / "locales" / f"{lang}.json").read_text(encoding="utf-8"))
-            for lang in ("tr", "en")
+            for lang in SUPPORTED_LANGUAGES
         }
         used = {attrs["data-lang-key"] for _, attrs in self.elements if "data-lang-key" in attrs}
         self.assertTrue(used)
-        self.assertEqual(set(locales["tr"]), set(locales["en"]))
+        expected_keys = set(locales["tr"])
+        required = used | {
+            "page-title", "page-description", "lang-label", "nav-open-label",
+            "nav-close-label", "theme-light-label", "theme-dark-label",
+            "tabs-label", "nav-landmark-label", "locale-error"
+        }
         for lang, dictionary in locales.items():
             with self.subTest(lang=lang):
-                self.assertFalse(used - dictionary.keys())
-                self.assertTrue(all(isinstance(dictionary[key], str) and dictionary[key].strip() for key in used))
+                self.assertEqual(set(dictionary), expected_keys)
+                self.assertFalse(required - dictionary.keys())
+                self.assertTrue(all(isinstance(dictionary[key], str) and dictionary[key].strip() for key in required))
 
     def test_links_resolve_and_assets_exist(self):
         self.assertEqual(len(self.ids), len(set(self.ids)), "HTML IDs must be unique")
@@ -67,8 +74,19 @@ class LandingTests(unittest.TestCase):
         parsed = Elements()
         parsed.feed(selector)
         values = [attrs.get("value") for tag, attrs in parsed.items if tag == "option"]
-        self.assertEqual(set(values), {"tr", "en"})
+        self.assertEqual(values, list(SUPPORTED_LANGUAGES))
         self.assertEqual(len(values), len(set(values)))
+        for lang in values:
+            with self.subTest(lang=lang):
+                self.assertTrue((ROOT / "locales" / f"{lang}.json").is_file())
+
+    def test_interactive_copy_has_translation_hooks(self):
+        for tag, attrs in self.elements:
+            if tag in {"input", "textarea"}:
+                self.assertNotIn("placeholder", attrs, "Placeholder text needs localization support")
+            if tag == "button" and attrs.get("role") == "tab":
+                self.assertIn("data-lang-key", attrs)
+        self.assertIn('data-lang-key="theme-toggle-label"', HTML)
 
     def test_tabs_reference_operable_panels(self):
         by_id = {attrs["id"]: attrs for _, attrs in self.elements if "id" in attrs}
